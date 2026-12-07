@@ -22,3 +22,4 @@ __exportStar(require("./validation.js"), exports);
 __exportStar(require("./normaliser.js"), exports);
 __exportStar(require("./staged-queue.js"), exports);
 __exportStar(require("./use-staged-capture.hook.js"), exports);
+__exportStar(require("./preflight.js"), exports);

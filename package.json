@@ -1,6 +1,6 @@
 {
   "name": "@epicscrum/document-capture",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Client-side document and receipt capture pipeline with HEIC normalisation, 1–5 page staging queue, and SHA-256 fingerprinting",
   "sideEffects": false,
   "main": "./dist/cjs/index.js",
@@ -14,11 +14,15 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && node scripts/postbuild.mjs",
-    "typecheck": "tsc -p tsconfig.esm.json --noEmit"
+    "typecheck": "tsc -p tsconfig.esm.json --noEmit",
+    "test": "vitest run",
+    "smoke": "node -e \"import('./dist/esm/index.js')\"",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build && npm run smoke"
   },
   "peerDependencies": {
     "react": ">=18.0.0",
@@ -28,7 +32,8 @@
     "@types/node": "^20.17.0",
     "@types/react": "^18.3.0",
     "@types/react-dom": "^18.3.0",
-    "typescript": "^5.6.0"
+    "typescript": "^5.6.0",
+    "vitest": "^3.0.0"
   },
   "publishConfig": {
     "access": "public"
