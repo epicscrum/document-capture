@@ -1,6 +1,6 @@
 {
   "name": "@epicscrum/document-capture",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Client-side document and receipt capture pipeline with HEIC normalisation, 1–5 page staging queue, and SHA-256 fingerprinting",
   "sideEffects": false,
   "main": "./dist/cjs/index.js",
