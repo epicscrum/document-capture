@@ -17,7 +17,7 @@ async function sha256Hex(blob) {
 }
 /**
  * Computes SHA-256 over the byte-wise concatenation of files in upload order,
- * matching OmniVision-AI's server-side `computeFileSha256`.
+ * matching server-side `computeFileSha256` fingerprinting.
  */
 async function computeFilesSha256Hex(files) {
     if (files.length === 1)

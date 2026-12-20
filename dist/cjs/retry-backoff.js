@@ -1,7 +1,7 @@
 "use strict";
 /**
- * Shared outbox retry/backoff policy for OmniVision-AI consumers
- * (EPIC-SCAN-QUEUE-001: 30s -> 2m -> 10m, max 3 attempts).
+ * Shared outbox retry/backoff policy for document-scanning consumers
+ * (30s -> 2m -> 10m, max 3 attempts).
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.NON_RETRYABLE_SCAN_CODES = exports.DEFAULT_SCAN_RETRY_DELAYS_MS = void 0;
