@@ -23,3 +23,4 @@ __exportStar(require("./normaliser.js"), exports);
 __exportStar(require("./staged-queue.js"), exports);
 __exportStar(require("./use-staged-capture.hook.js"), exports);
 __exportStar(require("./preflight.js"), exports);
+__exportStar(require("./retry-backoff.js"), exports);

@@ -9,6 +9,15 @@ export async function sha256Hex(blob) {
     const digest = await crypto.subtle.digest("SHA-256", await blob.arrayBuffer());
     return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
 }
+/**
+ * Computes SHA-256 over the byte-wise concatenation of files in upload order,
+ * matching OmniVision-AI's server-side `computeFileSha256`.
+ */
+export async function computeFilesSha256Hex(files) {
+    if (files.length === 1)
+        return sha256Hex(files[0]);
+    return sha256Hex(new Blob(files));
+}
 /** Dimensions that bring the long edge to <= `maxEdge` (never upscales). */
 export function fitLongEdge(width, height, maxEdge = CAPTURE_MAX_LONG_EDGE_PX) {
     const longEdge = Math.max(width, height);

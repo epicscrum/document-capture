@@ -10,6 +10,11 @@ export interface NormalisedCapture {
     sha256: string;
 }
 export declare function sha256Hex(blob: Blob): Promise<string>;
+/**
+ * Computes SHA-256 over the byte-wise concatenation of files in upload order,
+ * matching OmniVision-AI's server-side `computeFileSha256`.
+ */
+export declare function computeFilesSha256Hex(files: readonly Blob[]): Promise<string>;
 /** Dimensions that bring the long edge to <= `maxEdge` (never upscales). */
 export declare function fitLongEdge(width: number, height: number, maxEdge?: number): {
     width: number;

@@ -6,6 +6,7 @@
  */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.sha256Hex = sha256Hex;
+exports.computeFilesSha256Hex = computeFilesSha256Hex;
 exports.fitLongEdge = fitLongEdge;
 exports.normaliseCaptureFile = normaliseCaptureFile;
 const constants_js_1 = require("./constants.js");
@@ -13,6 +14,15 @@ const validation_js_1 = require("./validation.js");
 async function sha256Hex(blob) {
     const digest = await crypto.subtle.digest("SHA-256", await blob.arrayBuffer());
     return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
+}
+/**
+ * Computes SHA-256 over the byte-wise concatenation of files in upload order,
+ * matching OmniVision-AI's server-side `computeFileSha256`.
+ */
+async function computeFilesSha256Hex(files) {
+    if (files.length === 1)
+        return sha256Hex(files[0]);
+    return sha256Hex(new Blob(files));
 }
 /** Dimensions that bring the long edge to <= `maxEdge` (never upscales). */
 function fitLongEdge(width, height, maxEdge = constants_js_1.CAPTURE_MAX_LONG_EDGE_PX) {
